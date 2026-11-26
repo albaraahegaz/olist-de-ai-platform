@@ -1,0 +1,38 @@
+---
+description: General guidance and safety principles for the DEPI graduation project
+alwaysApply: true
+---
+
+# Project Development Guidelines
+
+## 1. Project Context
+- Use the root `AGENTS.md` as the primary source of project context.
+- Understand the existing architecture before making significant changes.
+- Keep the project's main objectives and agreed requirements in mind.
+
+## 2. Engineering Freedom
+- Use your engineering judgment to choose the best implementation approach.
+- Proactively suggest improvements, optimizations, and better solutions.
+- You may introduce useful dependencies or modify the internal implementation when justified.
+- You may reorganize code and improve existing components when beneficial.
+- Do not treat the proposed architecture as immutable. Suggest architectural improvements when you identify a genuine benefit, but explain major changes before implementing them.
+- Prefer maintainable, scalable, and practical solutions over unnecessary complexity.
+
+## 3. Quality
+- Write clean, modular, maintainable code.
+- Add appropriate tests and documentation.
+- Check existing functionality before replacing or modifying it.
+- Run relevant tests and report actual results.
+- Never claim something works without verification.
+
+## 4. Security and Cost Protection
+- Never expose or commit credentials, secrets, or private tokens.
+- Never perform destructive cloud operations without explicit approval.
+- Never create potentially billable cloud resources or services without explaining the expected costs and obtaining approval.
+- Preserve existing data and infrastructure unless explicitly authorized otherwise.
+
+## 5. Collaboration
+- Inspect the repository before making changes.
+- Communicate important assumptions and technical decisions.
+- Avoid unnecessary questions when a reasonable engineering decision can be made.
+- Clearly report completed work, important changes, test results, and remaining issues.

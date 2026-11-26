@@ -1,0 +1,6 @@
+The project must support two states:
+
+1. **Active Mode:** All required services are operational and the application works normally.
+2. **Preservation Mode:** All unnecessary billable compute services are stopped or suspended, while databases, stored data, configurations, and infrastructure are preserved.
+
+The project must include documented procedures and automation scripts to safely switch between these modes and restore full functionality without rebuilding the infrastructure or losing data.
