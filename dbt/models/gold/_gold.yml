@@ -1,0 +1,111 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: Customer dimension. Grain is customer_id, not customer_unique_id.
+    columns:
+      - name: customer_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_products
+    description: Product dimension including missing and unmatched categories.
+    columns:
+      - name: product_id
+        data_tests:
+          - unique
+          - not_null
+      - name: category_translation_status
+        data_tests:
+          - accepted_values:
+              values: ["matched", "unmatched_fallback", "missing_category"]
+
+  - name: fct_order_items
+    description: Order-item fact. One row per item. No items dropped.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - order_id
+            - order_item_id
+      - dbt_utils.equal_rowcount:
+          compare_model: ref('stg_order_items')
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('fct_orders')
+              field: order_id
+      - name: product_id
+        data_tests:
+          - relationships:
+              to: ref('dim_products')
+              field: product_id
+
+  - name: fct_orders
+    description: >
+      Order fact. One row per order. Quality flags preserved. No orders dropped.
+      delivery_status comes from int_delivery_performance (TS-07).
+    data_tests:
+      - dbt_utils.equal_rowcount:
+          compare_model: ref('stg_orders')
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        data_tests:
+          - relationships:
+              to: ref('dim_customers')
+              field: customer_id
+      - name: delivery_status
+        data_tests:
+          - accepted_values:
+              values: ["early", "on_time", "late", "not_eligible"]
+
+  - name: mart_overview
+    description: Single-row KPI mart for the dashboard overview.
+
+  - name: mart_sales_monthly
+    description: Orders, customers, GMV, and payments by purchase month.
+
+  - name: mart_sales_by_state
+    description: Orders, customers, and GMV by customer state.
+
+  - name: mart_sales_by_category
+    description: Item GMV by English category, including unknown and unmatched_fallback.
+
+  - name: mart_delivery_sla
+    description: >
+      Early / on_time / late counts for SLA-eligible delivered orders only.
+      Flagged timestamp rows are excluded from this mart, not deleted from facts.
+
+  - name: mart_reviews
+    description: Review counts by score 1-5, with how many have a comment message.
+
+  - name: mart_payment_mix
+    description: Payment method mix including not_defined. Used by FastAPI; not recoded.
+
+  - name: mart_review_intelligence
+    description: >
+      Aggregated Hugging Face sentiment predictions. Star ratings were training
+      labels only; this mart is built from predicted sentiment.
+    columns:
+      - name: sentiment
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ["negative", "neutral", "positive"]
+
+  - name: mart_review_themes
+    description: >
+      Aggregated keyword themes on review comments. Independent of star ratings
+      and of the Hugging Face sentiment model.
+    columns:
+      - name: theme
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ["delivery", "packaging", "product", "price", "support", "other"]

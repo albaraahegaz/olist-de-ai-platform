@@ -1,0 +1,13 @@
+version: 2
+
+seeds:
+  - name: category_translation_fallback
+    description: >
+      CAT-03 documented English fallback for the two product categories that have
+      no row in product_category_name_translation. Spark already applied this in
+      Silver. dbt uses the seed to test that Silver still matches the register.
+    columns:
+      - name: product_category_name
+        data_tests:
+          - unique
+          - not_null

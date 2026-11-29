@@ -1,0 +1,162 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: Silver orders with quality flags. No rows dropped. Timestamps are not rewritten.
+    columns:
+      - name: order_id
+        description: Order primary key.
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('stg_customers')
+              field: customer_id
+      - name: order_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              values:
+                - delivered
+                - shipped
+                - canceled
+                - unavailable
+                - invoiced
+                - processing
+                - created
+                - approved
+
+  - name: stg_customers
+    description: One row per customer_id. customer_unique_id may repeat and is not a unique key.
+    columns:
+      - name: customer_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_order_items
+    description: One row per order item. Multiple items per order are valid.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - order_id
+            - order_item_id
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('stg_orders')
+              field: order_id
+      - name: order_item_id
+        data_tests:
+          - not_null
+      - name: product_id
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('stg_products')
+              field: product_id
+      - name: seller_id
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('stg_sellers')
+              field: seller_id
+      - name: price
+        data_tests:
+          - dbt_utils.accepted_range:
+              min_value: 0
+              inclusive: true
+      - name: freight_value
+        data_tests:
+          - dbt_utils.accepted_range:
+              min_value: 0
+              inclusive: true
+
+  - name: stg_payments
+    description: >
+      One row per payment sequential. Multiple payments per order are valid.
+      payment_type not_defined is kept (VAL-02).
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - order_id
+            - payment_sequential
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('stg_orders')
+              field: order_id
+      - name: payment_sequential
+        data_tests:
+          - not_null
+      - name: payment_type
+        data_tests:
+          - accepted_values:
+              values:
+                - credit_card
+                - boleto
+                - voucher
+                - debit_card
+                - not_defined
+      - name: payment_value
+        data_tests:
+          - dbt_utils.accepted_range:
+              min_value: 0
+              inclusive: true
+
+  - name: stg_reviews
+    description: Order reviews. Comment text may be null. review_id is not unique alone.
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('stg_orders')
+              field: order_id
+      - name: review_score
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 1
+              max_value: 5
+              inclusive: true
+
+  - name: stg_products
+    description: >
+      Products including 610 missing categories and 13 unmatched translations.
+      No inner join to category translation that would drop rows.
+    columns:
+      - name: product_id
+        data_tests:
+          - unique
+          - not_null
+      - name: category_translation_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ["matched", "unmatched_fallback", "missing_category"]
+
+  - name: stg_sellers
+    columns:
+      - name: seller_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_geolocation
+    description: ZIP prefixes may map to multiple coordinates. Do not treat ZIP as unique.
+
+  - name: stg_category_translation
+    description: Official 71-row translation lookup. The two extra categories are in the dbt seed, not this table.
+    columns:
+      - name: product_category_name
+        data_tests:
+          - unique
+          - not_null

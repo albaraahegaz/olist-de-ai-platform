@@ -2,6 +2,7 @@
 .env
 .env.*
 !.env.example
+!**/.env.example
 
 # Python
 __pycache__/
@@ -19,6 +20,7 @@ build/
 data/
 *.csv
 *.parquet
+!dbt/seeds/*.csv
 
 # IDE and operating system
 .vscode/
@@ -28,3 +30,15 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Local ML artifacts (fine-tuned weights)
+backend/models/
+backend/cache/
+*.safetensors
+*.bin
+
+# dbt
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+dbt/package-lock.yml

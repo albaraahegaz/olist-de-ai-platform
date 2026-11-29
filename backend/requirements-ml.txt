@@ -1,0 +1,6 @@
+# Used only by scripts/train_review_sentiment.py. Not required to serve FastAPI.
+torch>=2.4.0
+transformers>=4.44.0
+datasets>=3.0.0
+accelerate>=0.34.0
+scikit-learn>=1.5.0

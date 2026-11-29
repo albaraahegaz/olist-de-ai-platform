@@ -1,0 +1,161 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+.gridEqual {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.note {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 13px;
+}
+
+.reset {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--bg-sidebar);
+  color: var(--text-on-dark);
+  font-size: 13px;
+}
+
+.assistantForm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+}
+
+.assistantForm textarea,
+.assistantForm button {
+  font: inherit;
+}
+
+.assistantForm textarea {
+  resize: vertical;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.assistantForm button {
+  align-self: flex-start;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--bg-sidebar);
+  color: var(--text-on-dark);
+  cursor: pointer;
+}
+
+.assistantForm button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.answerCard,
+.sqlBlock,
+.tableWrap {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+}
+
+.answerCard h2 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.sqlBlock {
+  overflow: auto;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  white-space: pre-wrap;
+}
+
+.tableWrap {
+  overflow: auto;
+}
+
+.tableWrap table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.tableWrap th,
+.tableWrap td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.skeletonTitle,
+.skeletonCard,
+.skeletonPanel {
+  border-radius: var(--radius);
+  background: linear-gradient(
+    90deg,
+    var(--bg-muted) 0%,
+    var(--bg-elevated) 50%,
+    var(--bg-muted) 100%
+  );
+  background-size: 200% 100%;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.skeletonTitle {
+  height: 72px;
+}
+
+.skeletonGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.skeletonCard {
+  height: 120px;
+}
+
+.skeletonPanel {
+  height: 280px;
+}
+
+@keyframes pulse {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+@media (max-width: 960px) {
+  .grid,
+  .gridEqual,
+  .skeletonGrid {
+    grid-template-columns: 1fr;
+  }
+}

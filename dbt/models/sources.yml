@@ -1,0 +1,41 @@
+version: 2
+
+sources:
+  - name: olist_staging
+    description: >
+      ADLS Silver Parquet loaded into Snowflake with COPY INTO.
+      Immutable for dbt. Cleaning already happened in Synapse Spark.
+    database: OLIST_DB
+    schema: STAGING
+    tables:
+      - name: orders
+        description: Silver orders including timestamp quality flags.
+      - name: customers
+        description: Silver customers. customer_unique_id may repeat.
+      - name: order_items
+        description: Silver order items. Composite key order_id, order_item_id.
+      - name: payments
+        description: Silver payments. Composite key order_id, payment_sequential.
+      - name: reviews
+        description: Silver reviews. Comment columns are optional.
+      - name: products
+        description: Silver products with category fallback and missing-category flags.
+      - name: sellers
+        description: Silver sellers.
+      - name: geolocation
+        description: Silver geolocation. Do not assume unique ZIP prefixes.
+      - name: category_translation
+        description: 71 official category translations. Two extra names are in the dbt seed.
+
+  - name: gold_ml
+    description: >
+      Machine-learning outputs written into Gold. Not recleaned Olist source data.
+      review_intelligence is produced by the Hugging Face transfer-learning job.
+      review_themes is produced by the keyword theme tagger.
+    database: OLIST_DB
+    schema: GOLD
+    tables:
+      - name: review_intelligence
+        description: One scored review comment. Sentiment is predicted from text.
+      - name: review_themes
+        description: One row per (review, theme). Keyword tags, not the HF classifier.

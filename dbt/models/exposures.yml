@@ -1,0 +1,79 @@
+version: 2
+
+exposures:
+  - name: nextjs_overview
+    label: Next.js overview dashboard
+    type: dashboard
+    maturity: low
+    url: http://localhost:3000
+    description: Overview KPIs from Gold. FastAPI will read mart_overview; the frontend must not query Snowflake.
+    depends_on:
+      - ref('mart_overview')
+      - ref('mart_sales_monthly')
+      - ref('fct_orders')
+    owner:
+      name: DEPI team
+      email: depi@local
+
+  - name: nextjs_sales
+    label: Next.js sales page
+    type: dashboard
+    maturity: low
+    url: http://localhost:3000/sales
+    description: Monthly and state sales marts for the sales page.
+    depends_on:
+      - ref('mart_sales_monthly')
+      - ref('mart_sales_by_state')
+    owner:
+      name: DEPI team
+      email: depi@local
+
+  - name: nextjs_products
+    label: Next.js products page
+    type: dashboard
+    maturity: low
+    url: http://localhost:3000/products
+    description: Category sales and product dimension, including unmatched fallback categories.
+    depends_on:
+      - ref('mart_sales_by_category')
+      - ref('dim_products')
+    owner:
+      name: DEPI team
+      email: depi@local
+
+  - name: analytics_assistant
+    label: Groq Qwen analytics assistant
+    type: ml
+    maturity: medium
+    url: http://localhost:3000/assistant
+    description: >
+      Stakeholder question goes to Qwen. Generated SQL is validated (SELECT on
+      GOLD only) then executed as OLIST_APP_RO. Answers are cached in
+      GOLD.ASSISTANT_QUERY_CACHE. Unrestricted SQL is rejected.
+    depends_on:
+      - ref('mart_overview')
+      - ref('mart_sales_monthly')
+      - ref('mart_sales_by_state')
+      - ref('mart_sales_by_category')
+      - ref('mart_delivery_sla')
+      - ref('mart_reviews')
+    owner:
+      name: DEPI team
+      email: depi@local
+
+  - name: review_intelligence
+    label: Review sentiment transfer learning
+    type: ml
+    maturity: medium
+    url: http://localhost:3000/reviews
+    description: >
+      Hugging Face multilingual DistilBERT fine-tuned on Olist comments.
+      Predictions land in GOLD.REVIEW_INTELLIGENCE and mart_review_intelligence.
+      Keyword themes land in GOLD.REVIEW_THEMES and mart_review_themes.
+    depends_on:
+      - ref('mart_review_intelligence')
+      - ref('mart_review_themes')
+      - ref('mart_reviews')
+    owner:
+      name: DEPI team
+      email: depi@local

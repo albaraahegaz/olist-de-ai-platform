@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: int_order_item_rollup
+    description: Item totals at order grain. Used by fct_orders. Does not drop orders with no items.
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: int_order_payments
+    description: Payment totals at order grain. not_defined payment types are included, not recoded.
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: int_order_reviews
+    description: Review score and comment presence at order grain. Null comments stay null in staging.
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: int_delivery_performance
+    description: >
+      One row per order. delivery_status is early / on_time / late only when
+      is_sla_eligible is true (delivered, dates present, timestamp flags false).
+      Implements TS-07 without deleting flagged orders.
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+      - name: delivery_status
+        data_tests:
+          - accepted_values:
+              values: ["early", "on_time", "late", "not_eligible"]
