@@ -4,15 +4,77 @@ End-to-end analytics platform on the **Olist Brazilian E-Commerce** dataset: Azu
 
 The browser never connects to Snowflake. Application SQL is read-only Gold. Generated assistant SQL is validated before it runs.
 
-```text
-Olist CSV
-  → ADLS Gen2 Bronze
-  → Synapse Spark / PySpark  →  ADLS Gen2 Silver + Lake DB olist_lake
-  → Synapse Serverless SQL (shared metadata, not OPENROWSET)
-  → Snowflake stage / COPY INTO STAGING
-  → dbt (STG → INT → GOLD)
-  → FastAPI (OLIST_APP_RO, disk snapshot)
-  → Next.js dashboard
+## Data journey
+
+```mermaid
+flowchart LR
+  subgraph Azure["Azure lake"]
+    CSV[Olist CSV] --> Bronze[ADLS Bronze]
+    Bronze --> Spark[Synapse Spark]
+    Spark --> Silver[ADLS Silver]
+    Spark --> Lake["Lake DB olist_lake"]
+    Lake --> SQL["Serverless SQL<br/>Project 24 proof"]
+  end
+  subgraph Warehouse["Snowflake"]
+    Silver --> COPY["COPY INTO STAGING"]
+    COPY --> dbt["dbt STG / INT / GOLD"]
+    dbt --> Gold[GOLD marts]
+  end
+  subgraph App["Product"]
+    Gold --> API["FastAPI<br/>OLIST_APP_RO"]
+    API --> Web[Next.js]
+  end
+```
+
+## How the assistant answers a question
+
+The UI never talks to Snowflake. FastAPI asks Qwen for SQL, blocks anything that is not a Gold `SELECT`, runs it, then asks Qwen to explain the table.
+
+```mermaid
+sequenceDiagram
+  actor User
+  participant Web as Next.js
+  participant API as FastAPI
+  participant Cache as GOLD cache table
+  participant Groq as Groq Qwen
+  participant Guard as SQL guard
+  participant SF as Snowflake Gold
+
+  User->>Web: "What was total GMV?"
+  Web->>API: POST /v1/assistant
+  API->>Cache: lookup hash of question
+  alt seen this question before
+    Cache-->>API: sql + answer + rows
+    API-->>Web: JSON (cached)
+  else first time
+    API->>Groq: Gold schema + question
+    Groq-->>API: draft SQL
+    API->>Guard: SELECT/WITH, GOLD allowlist, LIMIT 200
+    Guard-->>API: safe SQL
+    API->>SF: run as OLIST_APP_RO
+    SF-->>API: result rows
+    API->>Groq: question + SQL + rows
+    Groq-->>API: English answer
+    API->>Cache: store hash, sql, answer
+    API-->>Web: answer + SQL + table
+  end
+```
+
+## Dashboard pages vs live Gold
+
+Opening Overview / Sales / Products / Customers / Reviews reads a **disk snapshot** so `COMPUTE_WH` stays asleep. **Refresh Gold** rebuilds that snapshot. The assistant is the live path (or its own question cache).
+
+```mermaid
+flowchart TB
+  User[User opens a page] --> Web[Next.js]
+  Web --> API[FastAPI GET /v1/...]
+  API --> Hit{snapshot file<br/>on disk?}
+  Hit -->|yes| JSON[Return JSON<br/>warehouse stays off]
+  Hit -->|no| SF[Query Snowflake Gold]
+  SF --> Write[Write backend/cache]
+  Write --> JSON
+  Refresh[Click Refresh Gold] --> POST[POST /v1/gold/refresh]
+  POST --> SF
 ```
 
 ## Stack
