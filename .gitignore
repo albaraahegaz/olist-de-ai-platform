@@ -13,6 +13,7 @@ venv/
 # Node.js
 node_modules/
 .next/
+out/
 dist/
 build/
 
@@ -22,6 +23,7 @@ build/
 *.parquet
 !dbt/seeds/*.csv
 !frontend/src/data/mock/*.json
+!frontend/src/data/snapshot/*.json
 
 # IDE and operating system
 .vscode/

@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
-import { NAV_ITEMS } from "./nav";
+import type { AppDataSource } from "@/lib/api";
+import { NAV_ITEMS, normalizePath } from "./nav";
 import styles from "./shell.module.css";
 
 const ICONS: Record<string, ReactNode> = {
@@ -48,11 +49,11 @@ const ICONS: Record<string, ReactNode> = {
 type SidebarProps = {
   open: boolean;
   onNavigate: () => void;
-  source: "mock" | "gold";
+  source: AppDataSource;
 };
 
 export function Sidebar({ open, onNavigate, source }: SidebarProps) {
-  const pathname = usePathname();
+  const pathname = normalizePath(usePathname());
 
   return (
     <aside className={`${styles.sidebar} ${open ? styles.sidebarOpen : ""}`}>
@@ -86,7 +87,9 @@ export function Sidebar({ open, onNavigate, source }: SidebarProps) {
       <p className={styles.sidebarFoot}>
         {source === "gold"
           ? "This app reads FastAPI. FastAPI reads Snowflake Gold. The browser never connects to Snowflake."
-          : "Frontend reads mock JSON. Set NEXT_PUBLIC_API_BASE_URL to use FastAPI Gold."}
+          : source === "snapshot"
+            ? "Frozen Gold snapshot. This public site does not call FastAPI, Snowflake, or the assistant."
+            : "Frontend reads mock JSON. Set NEXT_PUBLIC_API_BASE_URL to use FastAPI Gold."}
       </p>
     </aside>
   );

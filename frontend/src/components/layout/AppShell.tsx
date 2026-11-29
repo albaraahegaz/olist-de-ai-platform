@@ -2,13 +2,14 @@
 
 import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
+import type { AppDataSource } from "@/lib/api";
 import { Header } from "./Header";
 import { Sidebar } from "./Sidebar";
 import styles from "./shell.module.css";
 
 type AppShellProps = {
   children: ReactNode;
-  source: "mock" | "gold";
+  source: AppDataSource;
 };
 
 export function AppShell({ children, source }: AppShellProps) {

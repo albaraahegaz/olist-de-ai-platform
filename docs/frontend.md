@@ -6,7 +6,7 @@ The Next.js app is the consumption layer of the platform:
 
 `Snowflake Gold → FastAPI → Next.js`
 
-`src/lib/api.ts` calls FastAPI when `NEXT_PUBLIC_API_BASE_URL` is set, otherwise mock JSON. Charts are SVG (no chart library). The app never queries Snowflake. See the root README for run instructions.
+`src/lib/api.ts` calls FastAPI when `NEXT_PUBLIC_API_BASE_URL` is set, uses baked Gold JSON when `NEXT_PUBLIC_PUBLIC_SNAPSHOT=1` (GitHub Pages), otherwise mock JSON. Charts are SVG (no chart library). The app never queries Snowflake. See the root README for run instructions.
 
 ## App structure
 
@@ -25,7 +25,8 @@ frontend/src/
 │   ├── charts/                    Area, bar, and donut
 │   ├── tables/                    Sortable DataTable
 │   └── ui/                        KPI cards, section cards, badges
-├── data/mock/                     JSON fixtures
+├── data/mock/                     Local illustrative fixtures
+├── data/snapshot/                 Baked Gold JSON for GitHub Pages
 └── lib/
     ├── api.ts                     Data access boundary
     ├── format.ts                  BRL / number / percent helpers

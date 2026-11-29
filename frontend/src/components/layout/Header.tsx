@@ -2,30 +2,31 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { getGoldStatus, refreshGold, usesGoldApi } from "@/lib/api";
-import { PAGE_TITLES } from "./nav";
+import { getGoldStatus, refreshGold, type AppDataSource } from "@/lib/api";
+import { PAGE_TITLES, normalizePath } from "./nav";
 import styles from "./shell.module.css";
 
 type HeaderProps = {
   onMenu: () => void;
-  source: "mock" | "gold";
+  source: AppDataSource;
 };
 
 export function Header({ onMenu, source }: HeaderProps) {
   const pathname = usePathname();
   const router = useRouter();
-  const title = PAGE_TITLES[pathname] ?? "Analytics";
+  const title = PAGE_TITLES[normalizePath(pathname)] ?? "Analytics";
   const live = source === "gold";
+  const snapshot = source === "snapshot";
   const [refreshing, setRefreshing] = useState(false);
   const [snapshotAt, setSnapshotAt] = useState<string | null>(null);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    if (!usesGoldApi()) return;
+    if (source === "mock") return;
     getGoldStatus()
       .then((status) => setSnapshotAt(status.snapshotAt))
       .catch(() => setSnapshotAt(null));
-  }, []);
+  }, [source]);
 
   async function onRefresh() {
     setRefreshing(true);
@@ -65,10 +66,12 @@ export function Header({ onMenu, source }: HeaderProps) {
       </div>
       <div className={styles.pills}>
         <span className={styles.pill}>Jan 2017 – Aug 2018</span>
-        <span className={`${styles.pill} ${live ? styles.pillGold : styles.pillAccent}`}>
-          {live ? "Snowflake Gold" : "Mock data"}
+        <span
+          className={`${styles.pill} ${live || snapshot ? styles.pillGold : styles.pillAccent}`}
+        >
+          {live ? "Snowflake Gold" : snapshot ? "Public snapshot" : "Mock data"}
         </span>
-        {live ? <span className={styles.pill}>{snapshotLabel}</span> : null}
+        {live || snapshot ? <span className={styles.pill}>{snapshotLabel}</span> : null}
         {live ? (
           <button
             type="button"

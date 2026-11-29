@@ -1,7 +1,12 @@
-import customers from "@/data/mock/customers.json";
-import overview from "@/data/mock/overview.json";
-import products from "@/data/mock/products.json";
-import sales from "@/data/mock/sales.json";
+import mockCustomers from "@/data/mock/customers.json";
+import mockOverview from "@/data/mock/overview.json";
+import mockProducts from "@/data/mock/products.json";
+import mockSales from "@/data/mock/sales.json";
+import snapshotCustomers from "@/data/snapshot/customers.json";
+import snapshotOverview from "@/data/snapshot/overview.json";
+import snapshotProducts from "@/data/snapshot/products.json";
+import snapshotReviews from "@/data/snapshot/reviews.json";
+import snapshotSales from "@/data/snapshot/sales.json";
 import type {
   AssistantResponse,
   CustomersData,
@@ -10,18 +15,33 @@ import type {
   ReviewsData,
   SalesData,
 } from "@/lib/types";
+import { resolveDataSource, type AppDataSource } from "@/lib/source";
+
+export type { AppDataSource };
+export { resolveDataSource };
 
 /**
- * Analytics data access. Mock JSON is used when NEXT_PUBLIC_API_BASE_URL is empty.
- * When set, this module calls FastAPI. It never queries Snowflake.
+ * Analytics data access. Never queries Snowflake.
+ * - NEXT_PUBLIC_API_BASE_URL set: FastAPI (local / live Gold)
+ * - NEXT_PUBLIC_PUBLIC_SNAPSHOT=1: baked Gold JSON (GitHub Pages)
+ * - otherwise: illustrative mock JSON
  */
 
 function apiBase(): string {
+  if (isPublicSnapshot()) return "";
   return process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/$/, "") ?? "";
 }
 
 export function usesGoldApi(): boolean {
   return Boolean(apiBase());
+}
+
+export function isPublicSnapshot(): boolean {
+  return process.env.NEXT_PUBLIC_PUBLIC_SNAPSHOT === "1";
+}
+
+export function dataSource(): AppDataSource {
+  return resolveDataSource(apiBase(), isPublicSnapshot());
 }
 
 async function loadGold<T>(path: string): Promise<T> {
@@ -33,38 +53,33 @@ async function loadGold<T>(path: string): Promise<T> {
 }
 
 export async function getOverview(): Promise<OverviewData> {
-  if (!usesGoldApi()) {
-    return overview as OverviewData;
-  }
-  return loadGold<OverviewData>("/v1/overview");
+  if (usesGoldApi()) return loadGold<OverviewData>("/v1/overview");
+  if (isPublicSnapshot()) return snapshotOverview as OverviewData;
+  return mockOverview as OverviewData;
 }
 
 export async function getSales(): Promise<SalesData> {
-  if (!usesGoldApi()) {
-    return sales as SalesData;
-  }
-  return loadGold<SalesData>("/v1/sales");
+  if (usesGoldApi()) return loadGold<SalesData>("/v1/sales");
+  if (isPublicSnapshot()) return snapshotSales as SalesData;
+  return mockSales as SalesData;
 }
 
 export async function getProducts(): Promise<ProductsData> {
-  if (!usesGoldApi()) {
-    return products as ProductsData;
-  }
-  return loadGold<ProductsData>("/v1/products");
+  if (usesGoldApi()) return loadGold<ProductsData>("/v1/products");
+  if (isPublicSnapshot()) return snapshotProducts as ProductsData;
+  return mockProducts as ProductsData;
 }
 
 export async function getCustomers(): Promise<CustomersData> {
-  if (!usesGoldApi()) {
-    return customers as CustomersData;
-  }
-  return loadGold<CustomersData>("/v1/customers");
+  if (usesGoldApi()) return loadGold<CustomersData>("/v1/customers");
+  if (isPublicSnapshot()) return snapshotCustomers as CustomersData;
+  return mockCustomers as CustomersData;
 }
 
 export async function getReviews(): Promise<ReviewsData> {
-  if (!usesGoldApi()) {
-    throw new Error("Review intelligence requires NEXT_PUBLIC_API_BASE_URL");
-  }
-  return loadGold<ReviewsData>("/v1/reviews");
+  if (usesGoldApi()) return loadGold<ReviewsData>("/v1/reviews");
+  if (isPublicSnapshot()) return snapshotReviews as ReviewsData;
+  throw new Error("Review intelligence requires NEXT_PUBLIC_API_BASE_URL");
 }
 
 export type GoldStatus = {
@@ -75,10 +90,17 @@ export type GoldStatus = {
 };
 
 export async function getGoldStatus(): Promise<GoldStatus> {
-  if (!usesGoldApi()) {
-    return { snapshotAt: null, ready: false, pages: {} };
+  if (usesGoldApi()) {
+    return loadGold<GoldStatus>("/v1/gold/status");
   }
-  return loadGold<GoldStatus>("/v1/gold/status");
+  if (isPublicSnapshot()) {
+    return {
+      snapshotAt: (snapshotOverview as OverviewData).meta.snapshotAt ?? null,
+      ready: true,
+      pages: {},
+    };
+  }
+  return { snapshotAt: null, ready: false, pages: {} };
 }
 
 export async function refreshGold(): Promise<GoldStatus> {

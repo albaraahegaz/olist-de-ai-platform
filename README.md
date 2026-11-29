@@ -86,7 +86,7 @@ flowchart TB
 | API | Python, FastAPI |
 | UI | Next.js 16, React, TypeScript |
 | AI | Groq Qwen (NL → guarded SELECT → English), Hugging Face DistilBERT (review sentiment), keyword themes |
-| Ops | GitHub Actions CI (tests) and Pipeline (Spark job + dbt) |
+| Ops | GitHub Actions CI (tests), Pipeline (Spark job + dbt), Pages (static Gold snapshot) |
 
 ## What the app shows
 
@@ -102,7 +102,7 @@ snowflake/   App role grants and AI tables
 dbt/         Staging, intermediate, Gold models and tests
 backend/    FastAPI, snapshot cache, assistant, ML scripts
 frontend/    Next.js dashboard
-.github/     ci.yml (push) · pipeline.yml (weekly / Run workflow)
+.github/     ci.yml (push) · pipeline.yml (weekly / Run workflow) · pages.yml (static demo)
 start.ps1    Local API :8001 + Next.js :3000
 ```
 
@@ -144,8 +144,17 @@ Do not commit `.env`, `backend/cache/`, `backend/models/`, or datasets.
 | --- | --- | --- |
 | [CI](.github/workflows/ci.yml) | Push / PR | Backend pytest, frontend typecheck and unit tests. No cloud. |
 | [Pipeline](.github/workflows/pipeline.yml) | Sunday 02:00 UTC or **Run workflow** | Extract Spark notebook → ADLS → `sparkdepi` → dbt seed/run/test |
+| [GitHub Pages](.github/workflows/pages.yml) | Push to `frontend/` or **Run workflow** | Static export of the Gold snapshot. No Snowflake, no FastAPI, no assistant. |
 
 Olist is a static historical dump. Pipeline is a repeatable batch job for operations practice, not new daily data.
+
+## Public demo
+
+Frozen dashboard (Overview, Sales, Products, Customers, Reviews) baked from Snowflake Gold JSON:
+
+**https://albaraahegaz.github.io/olist-de-ai-platform/**
+
+The assistant, Refresh Gold, and warehouse are local-only. GitHub Pages on a private repo needs a public repo (or GitHub Pro). Enable **Settings → Pages → Source: GitHub Actions** once if the first deploy is waiting.
 
 ## Project 24
 

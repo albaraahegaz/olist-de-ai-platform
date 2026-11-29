@@ -5,7 +5,7 @@ import { DataTable } from "@/components/tables/DataTable";
 import { KpiGrid } from "@/components/ui/KpiCard";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { SectionCard } from "@/components/ui/SectionCard";
-import { getOverview } from "@/lib/api";
+import { dataSource, getOverview } from "@/lib/api";
 import styles from "./dashboard.module.css";
 
 export default async function OverviewPage() {
@@ -16,9 +16,11 @@ export default async function OverviewPage() {
       <PageHeader
         title="Marketplace overview"
         description={
-          data.meta.source === "gold"
-            ? "Olist order volume, revenue, assortment, and geography from Snowflake Gold via FastAPI."
-            : "Olist order volume, revenue, assortment, and geography. Figures are local mock JSON until FastAPI is connected."
+          dataSource() === "snapshot"
+            ? "Frozen Snowflake Gold snapshot. This public page does not call FastAPI or Snowflake."
+            : data.meta.source === "gold"
+              ? "Olist order volume, revenue, assortment, and geography from Snowflake Gold via FastAPI."
+              : "Olist order volume, revenue, assortment, and geography. Figures are local mock JSON until FastAPI is connected."
         }
       />
       <p className={styles.note}>{data.meta.note}</p>

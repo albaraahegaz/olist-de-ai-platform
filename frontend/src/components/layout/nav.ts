@@ -1,3 +1,9 @@
+export function normalizePath(pathname: string): string {
+  if (!pathname || pathname === "/") return "/";
+  const trimmed = pathname.replace(/\/+$/, "");
+  return trimmed === "" ? "/" : trimmed;
+}
+
 export const NAV_ITEMS = [
   { href: "/", label: "Overview" },
   { href: "/sales", label: "Sales" },
