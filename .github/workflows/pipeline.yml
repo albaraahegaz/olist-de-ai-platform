@@ -13,11 +13,12 @@
 # on workspace syn-depi-project for the same app.
 
 name: Pipeline
+run-name: Pipeline
 
 on:
   schedule:
     - cron: "0 2 * * 0"
-  workflow_dispatch:
+  workflow_dispatch: {}
 
 concurrency:
   group: olist-pipeline
@@ -93,44 +94,34 @@ jobs:
           SYNAPSE_WORKSPACE: ${{ secrets.SYNAPSE_WORKSPACE }}
         run: |
           set -euo pipefail
-          dump_job() {
-            echo "----- Spark job $LIVY_ID -----"
-            az synapse spark job show \
-              --workspace-name "$SYNAPSE_WORKSPACE" \
-              --spark-pool-name "$SPARK_POOL" \
-              --livy-id "$LIVY_ID" \
-              -o json | python3 -c "
-import json, sys
-job = json.load(sys.stdin)
-print('result=', job.get('result'))
-print('state=', job.get('state'))
-log = job.get('log') or []
-print('----- livy log (tail) -----')
-if isinstance(log, list):
-    print('\n'.join(str(line) for line in log[-120:]))
-else:
-    print(log)
-"
-          }
           for i in $(seq 1 160); do
             STATE=$(az synapse spark job show \
               --workspace-name "$SYNAPSE_WORKSPACE" \
               --spark-pool-name "$SPARK_POOL" \
               --livy-id "$LIVY_ID" \
               --query result \
-              -o tsv | tr '[:upper:]' '[:lower:]')
+              -o tsv | tr '[:upper:]' '[:lower:]' | tr -d '\r')
             echo "attempt $i state=$STATE"
             case "$STATE" in
               success|succeeded) exit 0 ;;
               error|dead|killed|failed|cancelled|canceled)
-                dump_job
+                echo "----- Spark job $LIVY_ID -----"
+                az synapse spark job show \
+                  --workspace-name "$SYNAPSE_WORKSPACE" \
+                  --spark-pool-name "$SPARK_POOL" \
+                  --livy-id "$LIVY_ID" \
+                  -o json
                 exit 1
                 ;;
             esac
             sleep 30
           done
           echo "Timed out waiting for Spark job $LIVY_ID"
-          dump_job
+          az synapse spark job show \
+            --workspace-name "$SYNAPSE_WORKSPACE" \
+            --spark-pool-name "$SPARK_POOL" \
+            --livy-id "$LIVY_ID" \
+            -o json
           exit 1
 
   dbt:
