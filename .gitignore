@@ -16,11 +16,12 @@ node_modules/
 dist/
 build/
 
-# Datasets and generated data
-data/
+# Datasets and generated data (repo-root only; keep frontend/src/data/mock)
+/data/
 *.csv
 *.parquet
 !dbt/seeds/*.csv
+!frontend/src/data/mock/*.json
 
 # IDE and operating system
 .vscode/

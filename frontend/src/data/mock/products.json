@@ -1,0 +1,114 @@
+{
+  "meta": {
+    "source": "mock",
+    "dataset": "Olist Brazilian E-Commerce — illustrative aggregates",
+    "periodStart": "2017-01-01",
+    "periodEnd": "2018-08-31",
+    "currency": "BRL",
+    "note": "Mock JSON for UI development. Not queried from Snowflake Gold and not the final warehouse schema."
+  },
+  "kpis": [
+    {
+      "id": "catalog",
+      "label": "Active products",
+      "value": 32951,
+      "format": "number",
+      "delta": null,
+      "hint": "Distinct product_id in the extract"
+    },
+    {
+      "id": "categories",
+      "label": "Categories sold",
+      "value": 71,
+      "format": "number",
+      "delta": null,
+      "hint": "Portuguese names with an English translation"
+    },
+    {
+      "id": "items",
+      "label": "Items sold",
+      "value": 112650,
+      "format": "number",
+      "delta": 0.151,
+      "hint": "Order-item rows"
+    },
+    {
+      "id": "ticket",
+      "label": "Average item price",
+      "value": 120.65,
+      "format": "currency",
+      "delta": 0.021,
+      "hint": "Mean of item price, excluding freight"
+    }
+  ],
+  "categories": [
+    { "category": "Bed, bath & table", "orders": 11115, "revenue": 1714385, "averageTicket": 154.24 },
+    { "category": "Health & beauty", "orders": 9670, "revenue": 1657373, "averageTicket": 171.39 },
+    { "category": "Sports & leisure", "orders": 8641, "revenue": 1392120, "averageTicket": 161.11 },
+    { "category": "Furniture & decor", "orders": 8160, "revenue": 1449040, "averageTicket": 177.58 },
+    { "category": "Computers & accessories", "orders": 7827, "revenue": 1589268, "averageTicket": 203.05 },
+    { "category": "Housewares", "orders": 6964, "revenue": 1095840, "averageTicket": 157.36 },
+    { "category": "Watches & gifts", "orders": 5991, "revenue": 1429210, "averageTicket": 238.56 },
+    { "category": "Telephony", "orders": 4545, "revenue": 434880, "averageTicket": 95.68 },
+    { "category": "Auto", "orders": 4235, "revenue": 685410, "averageTicket": 161.84 },
+    { "category": "Toys", "orders": 4117, "revenue": 619940, "averageTicket": 150.58 }
+  ],
+  "catalog": [
+    {
+      "productId": "99a4788cb248",
+      "category": "Bed, bath & table",
+      "orders": 467,
+      "revenue": 51022,
+      "averageReview": 3.86
+    },
+    {
+      "productId": "aca2eb7d00ea",
+      "category": "Furniture & decor",
+      "orders": 431,
+      "revenue": 39440,
+      "averageReview": 4.02
+    },
+    {
+      "productId": "422879e10f46",
+      "category": "Garden tools",
+      "orders": 389,
+      "revenue": 28715,
+      "averageReview": 4.21
+    },
+    {
+      "productId": "389d119b48c0",
+      "category": "Garden tools",
+      "orders": 354,
+      "revenue": 26180,
+      "averageReview": 4.18
+    },
+    {
+      "productId": "368c6c7308f0",
+      "category": "Garden tools",
+      "orders": 341,
+      "revenue": 24890,
+      "averageReview": 4.09
+    },
+    {
+      "productId": "53759a2ecddad",
+      "category": "Garden tools",
+      "orders": 323,
+      "revenue": 23610,
+      "averageReview": 4.11
+    },
+    {
+      "productId": "d1c427870c6f",
+      "category": "Computers & accessories",
+      "orders": 323,
+      "revenue": 48044,
+      "averageReview": 4.24
+    },
+    {
+      "productId": "53b36df67ebb",
+      "category": "Watches & gifts",
+      "orders": 306,
+      "revenue": 41220,
+      "averageReview": 4.33
+    }
+  ]
+}

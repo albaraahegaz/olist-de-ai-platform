@@ -1,0 +1,127 @@
+{
+  "meta": {
+    "source": "mock",
+    "dataset": "Olist Brazilian E-Commerce — illustrative aggregates",
+    "periodStart": "2017-01-01",
+    "periodEnd": "2018-08-31",
+    "currency": "BRL",
+    "note": "Mock JSON for UI development. Not queried from Snowflake Gold and not the final warehouse schema."
+  },
+  "kpis": [
+    {
+      "id": "unique",
+      "label": "Unique customers",
+      "value": 96096,
+      "format": "number",
+      "delta": 0.121,
+      "hint": "customer_unique_id across all orders"
+    },
+    {
+      "id": "repeat",
+      "label": "Repeat rate",
+      "value": 0.0301,
+      "format": "percent",
+      "delta": 0.004,
+      "hint": "Share of people with more than one order"
+    },
+    {
+      "id": "ltv",
+      "label": "Average lifetime value",
+      "value": 164.79,
+      "format": "currency",
+      "delta": 0.029,
+      "hint": "GMV / unique customers"
+    },
+    {
+      "id": "states",
+      "label": "States served",
+      "value": 27,
+      "format": "number",
+      "delta": null,
+      "hint": "All Brazilian states appear in the extract"
+    }
+  ],
+  "states": [
+    { "state": "SP", "customers": 41746, "orders": 41900, "revenue": 5998420, "share": 0.417 },
+    { "state": "RJ", "customers": 12852, "orders": 12940, "revenue": 2141180, "share": 0.128 },
+    { "state": "MG", "customers": 11635, "orders": 11720, "revenue": 1874320, "share": 0.116 },
+    { "state": "RS", "customers": 5466, "orders": 5510, "revenue": 861940, "share": 0.055 },
+    { "state": "PR", "customers": 5045, "orders": 5088, "revenue": 811280, "share": 0.050 },
+    { "state": "SC", "customers": 3637, "orders": 3671, "revenue": 595410, "share": 0.036 },
+    { "state": "BA", "customers": 3380, "orders": 3402, "revenue": 511220, "share": 0.034 },
+    { "state": "DF", "customers": 2140, "orders": 2155, "revenue": 355810, "share": 0.021 },
+    { "state": "ES", "customers": 2033, "orders": 2048, "revenue": 325440, "share": 0.020 },
+    { "state": "GO", "customers": 2020, "orders": 2034, "revenue": 319980, "share": 0.020 }
+  ],
+  "repeat": [
+    { "label": "One order", "value": 93099 },
+    { "label": "Two orders", "value": 2745 },
+    { "label": "Three or more", "value": 252 }
+  ],
+  "monthlyNewCustomers": [
+    { "label": "2017-01", "value": 765 },
+    { "label": "2017-02", "value": 1694 },
+    { "label": "2017-03", "value": 2540 },
+    { "label": "2017-04", "value": 2271 },
+    { "label": "2017-05", "value": 3518 },
+    { "label": "2017-06", "value": 3088 },
+    { "label": "2017-07", "value": 3842 },
+    { "label": "2017-08", "value": 4116 },
+    { "label": "2017-09", "value": 4088 },
+    { "label": "2017-10", "value": 4394 },
+    { "label": "2017-11", "value": 7188 },
+    { "label": "2017-12", "value": 5390 },
+    { "label": "2018-01", "value": 6854 },
+    { "label": "2018-02", "value": 6382 },
+    { "label": "2018-03", "value": 6821 },
+    { "label": "2018-04", "value": 6588 },
+    { "label": "2018-05", "value": 6510 },
+    { "label": "2018-06", "value": 5844 },
+    { "label": "2018-07", "value": 5962 },
+    { "label": "2018-08", "value": 6171 }
+  ],
+  "recentCustomers": [
+    {
+      "customerUniqueId": "8d50ce1146a",
+      "state": "SP",
+      "orders": 16,
+      "lifetimeValue": 902.44,
+      "lastOrderAt": "2018-08-18"
+    },
+    {
+      "customerUniqueId": "3e43e610550",
+      "state": "RJ",
+      "orders": 9,
+      "lifetimeValue": 1172.9,
+      "lastOrderAt": "2018-07-09"
+    },
+    {
+      "customerUniqueId": "1b6c7548dcb",
+      "state": "MG",
+      "orders": 7,
+      "lifetimeValue": 809.12,
+      "lastOrderAt": "2018-06-22"
+    },
+    {
+      "customerUniqueId": "6469f99c1f2",
+      "state": "RS",
+      "orders": 7,
+      "lifetimeValue": 758.4,
+      "lastOrderAt": "2018-08-02"
+    },
+    {
+      "customerUniqueId": "ca77025e720",
+      "state": "PR",
+      "orders": 7,
+      "lifetimeValue": 1120.55,
+      "lastOrderAt": "2018-05-28"
+    },
+    {
+      "customerUniqueId": "12f5d6e1cbf",
+      "state": "SC",
+      "orders": 6,
+      "lifetimeValue": 644.8,
+      "lastOrderAt": "2018-04-11"
+    }
+  ]
+}

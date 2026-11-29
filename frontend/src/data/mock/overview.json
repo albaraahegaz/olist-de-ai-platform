@@ -1,0 +1,114 @@
+{
+  "meta": {
+    "source": "mock",
+    "dataset": "Olist Brazilian E-Commerce — illustrative aggregates",
+    "periodStart": "2017-01-01",
+    "periodEnd": "2018-08-31",
+    "currency": "BRL",
+    "note": "Mock JSON for UI development. Not queried from Snowflake Gold and not the final warehouse schema."
+  },
+  "kpis": [
+    {
+      "id": "gmv",
+      "label": "Gross merchandise value",
+      "value": 15835954,
+      "format": "currency",
+      "delta": 0.186,
+      "hint": "Item price plus freight, Jan 2017–Aug 2018"
+    },
+    {
+      "id": "orders",
+      "label": "Orders",
+      "value": 99441,
+      "format": "number",
+      "delta": 0.142,
+      "hint": "All order statuses, including canceled"
+    },
+    {
+      "id": "aov",
+      "label": "Average order value",
+      "value": 159.25,
+      "format": "currency",
+      "delta": 0.038,
+      "hint": "GMV divided by orders"
+    },
+    {
+      "id": "customers",
+      "label": "Unique customers",
+      "value": 96096,
+      "format": "number",
+      "delta": 0.121,
+      "hint": "customer_unique_id grain, not order-level customer_id"
+    },
+    {
+      "id": "delivery",
+      "label": "Delivered share",
+      "value": 0.9704,
+      "format": "percent",
+      "delta": 0.006,
+      "hint": "Orders with status delivered"
+    },
+    {
+      "id": "review",
+      "label": "Average review score",
+      "value": 4.09,
+      "format": "score",
+      "delta": -0.012,
+      "hint": "Survey scores 1–5 where a review exists"
+    }
+  ],
+  "monthly": [
+    { "month": "2017-01", "revenue": 138420, "orders": 800 },
+    { "month": "2017-02", "revenue": 291180, "orders": 1780 },
+    { "month": "2017-03", "revenue": 439960, "orders": 2684 },
+    { "month": "2017-04", "revenue": 417850, "orders": 2404 },
+    { "month": "2017-05", "revenue": 592910, "orders": 3700 },
+    { "month": "2017-06", "revenue": 511240, "orders": 3245 },
+    { "month": "2017-07", "revenue": 592330, "orders": 4026 },
+    { "month": "2017-08", "revenue": 674480, "orders": 4331 },
+    { "month": "2017-09", "revenue": 727610, "orders": 4285 },
+    { "month": "2017-10", "revenue": 779040, "orders": 4631 },
+    { "month": "2017-11", "revenue": 1195480, "orders": 7544 },
+    { "month": "2017-12", "revenue": 878220, "orders": 5673 },
+    { "month": "2018-01", "revenue": 1114630, "orders": 7269 },
+    { "month": "2018-02", "revenue": 992410, "orders": 6728 },
+    { "month": "2018-03", "revenue": 1160820, "orders": 7211 },
+    { "month": "2018-04", "revenue": 1168210, "orders": 6939 },
+    { "month": "2018-05", "revenue": 1154980, "orders": 6873 },
+    { "month": "2018-06", "revenue": 1023340, "orders": 6167 },
+    { "month": "2018-07", "revenue": 1064120, "orders": 6292 },
+    { "month": "2018-08", "revenue": 1022724, "orders": 6511 }
+  ],
+  "orderStatus": [
+    { "status": "delivered", "orders": 96478, "share": 0.9702 },
+    { "status": "shipped", "orders": 1107, "share": 0.0111 },
+    { "status": "canceled", "orders": 625, "share": 0.0063 },
+    { "status": "unavailable", "orders": 609, "share": 0.0061 },
+    { "status": "invoiced", "orders": 314, "share": 0.0032 },
+    { "status": "processing", "orders": 301, "share": 0.0030 },
+    { "status": "created", "orders": 5, "share": 0.0001 },
+    { "status": "approved", "orders": 2, "share": 0.0000 }
+  ],
+  "paymentMix": [
+    { "label": "Credit card", "value": 76795 },
+    { "label": "Boleto", "value": 19784 },
+    { "label": "Voucher", "value": 5775 },
+    { "label": "Debit card", "value": 1529 }
+  ],
+  "topCategories": [
+    { "category": "Bed, bath & table", "orders": 11115, "revenue": 1714385, "averageTicket": 154.24 },
+    { "category": "Health & beauty", "orders": 9670, "revenue": 1657373, "averageTicket": 171.39 },
+    { "category": "Sports & leisure", "orders": 8641, "revenue": 1392120, "averageTicket": 161.11 },
+    { "category": "Furniture & decor", "orders": 8160, "revenue": 1449040, "averageTicket": 177.58 },
+    { "category": "Computers & accessories", "orders": 7827, "revenue": 1589268, "averageTicket": 203.05 },
+    { "category": "Housewares", "orders": 6964, "revenue": 1095840, "averageTicket": 157.36 }
+  ],
+  "topStates": [
+    { "state": "SP", "customers": 41746, "orders": 41746, "revenue": 5998420, "share": 0.417 },
+    { "state": "RJ", "customers": 12852, "orders": 12852, "revenue": 2141180, "share": 0.128 },
+    { "state": "MG", "customers": 11635, "orders": 11635, "revenue": 1874320, "share": 0.116 },
+    { "state": "RS", "customers": 5466, "orders": 5466, "revenue": 861940, "share": 0.055 },
+    { "state": "PR", "customers": 5045, "orders": 5045, "revenue": 811280, "share": 0.050 },
+    { "state": "SC", "customers": 3637, "orders": 3637, "revenue": 595410, "share": 0.036 }
+  ]
+}

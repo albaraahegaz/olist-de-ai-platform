@@ -1,0 +1,142 @@
+{
+  "meta": {
+    "source": "mock",
+    "dataset": "Olist Brazilian E-Commerce — illustrative aggregates",
+    "periodStart": "2017-01-01",
+    "periodEnd": "2018-08-31",
+    "currency": "BRL",
+    "note": "Mock JSON for UI development. Not queried from Snowflake Gold and not the final warehouse schema."
+  },
+  "kpis": [
+    {
+      "id": "gmv",
+      "label": "GMV",
+      "value": 15835954,
+      "format": "currency",
+      "delta": 0.186,
+      "hint": "Price plus freight"
+    },
+    {
+      "id": "items",
+      "label": "Order items",
+      "value": 112650,
+      "format": "number",
+      "delta": 0.151,
+      "hint": "Line-item grain, not orders"
+    },
+    {
+      "id": "freight",
+      "label": "Freight collected",
+      "value": 2244311,
+      "format": "currency",
+      "delta": 0.094,
+      "hint": "Sum of item freight_value"
+    },
+    {
+      "id": "aov",
+      "label": "Average order value",
+      "value": 159.25,
+      "format": "currency",
+      "delta": 0.038,
+      "hint": "GMV / orders"
+    }
+  ],
+  "monthly": [
+    { "month": "2017-01", "revenue": 138420, "orders": 800 },
+    { "month": "2017-02", "revenue": 291180, "orders": 1780 },
+    { "month": "2017-03", "revenue": 439960, "orders": 2684 },
+    { "month": "2017-04", "revenue": 417850, "orders": 2404 },
+    { "month": "2017-05", "revenue": 592910, "orders": 3700 },
+    { "month": "2017-06", "revenue": 511240, "orders": 3245 },
+    { "month": "2017-07", "revenue": 592330, "orders": 4026 },
+    { "month": "2017-08", "revenue": 674480, "orders": 4331 },
+    { "month": "2017-09", "revenue": 727610, "orders": 4285 },
+    { "month": "2017-10", "revenue": 779040, "orders": 4631 },
+    { "month": "2017-11", "revenue": 1195480, "orders": 7544 },
+    { "month": "2017-12", "revenue": 878220, "orders": 5673 },
+    { "month": "2018-01", "revenue": 1114630, "orders": 7269 },
+    { "month": "2018-02", "revenue": 992410, "orders": 6728 },
+    { "month": "2018-03", "revenue": 1160820, "orders": 7211 },
+    { "month": "2018-04", "revenue": 1168210, "orders": 6939 },
+    { "month": "2018-05", "revenue": 1154980, "orders": 6873 },
+    { "month": "2018-06", "revenue": 1023340, "orders": 6167 },
+    { "month": "2018-07", "revenue": 1064120, "orders": 6292 },
+    { "month": "2018-08", "revenue": 1022724, "orders": 6511 }
+  ],
+  "orderStatus": [
+    { "status": "delivered", "orders": 96478, "share": 0.9702 },
+    { "status": "shipped", "orders": 1107, "share": 0.0111 },
+    { "status": "canceled", "orders": 625, "share": 0.0063 },
+    { "status": "unavailable", "orders": 609, "share": 0.0061 },
+    { "status": "invoiced", "orders": 314, "share": 0.0032 },
+    { "status": "processing", "orders": 301, "share": 0.0030 },
+    { "status": "created", "orders": 5, "share": 0.0001 },
+    { "status": "approved", "orders": 2, "share": 0.0000 }
+  ],
+  "paymentMix": [
+    { "label": "Credit card", "value": 76795 },
+    { "label": "Boleto", "value": 19784 },
+    { "label": "Voucher", "value": 5775 },
+    { "label": "Debit card", "value": 1529 }
+  ],
+  "delivery": {
+    "onTimeShare": 0.918,
+    "lateShare": 0.082,
+    "averageDays": 12.6,
+    "estimatedVsActual": [
+      { "label": "On time", "value": 88567 },
+      { "label": "Late", "value": 7911 },
+      { "label": "Not delivered", "value": 2963 }
+    ]
+  },
+  "topOrders": [
+    {
+      "orderId": "89ddc3a4b16e",
+      "purchasedAt": "2017-11-24",
+      "status": "delivered",
+      "items": 6,
+      "paymentType": "credit_card",
+      "gmv": 4280.4
+    },
+    {
+      "orderId": "1c7c6d0b91aa",
+      "purchasedAt": "2018-05-09",
+      "status": "delivered",
+      "items": 4,
+      "paymentType": "boleto",
+      "gmv": 3122.9
+    },
+    {
+      "orderId": "f03b8e1c44d1",
+      "purchasedAt": "2018-03-18",
+      "status": "delivered",
+      "items": 5,
+      "paymentType": "credit_card",
+      "gmv": 2894.1
+    },
+    {
+      "orderId": "a91e0d552b77",
+      "purchasedAt": "2017-12-04",
+      "status": "delivered",
+      "items": 3,
+      "paymentType": "credit_card",
+      "gmv": 2410.0
+    },
+    {
+      "orderId": "44c0e2b18f3e",
+      "purchasedAt": "2018-07-21",
+      "status": "shipped",
+      "items": 2,
+      "paymentType": "debit_card",
+      "gmv": 1988.5
+    },
+    {
+      "orderId": "c55aa019e012",
+      "purchasedAt": "2018-01-15",
+      "status": "canceled",
+      "items": 1,
+      "paymentType": "voucher",
+      "gmv": 1760.0
+    }
+  ]
+}
