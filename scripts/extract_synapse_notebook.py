@@ -6,10 +6,22 @@ import json
 import sys
 from pathlib import Path
 
+# Synapse Studio defines display(); az synapse spark job submit does not.
+DISPLAY_STUB = """
+def display(obj=None, **kwargs):
+    if obj is None:
+        return
+    show = getattr(obj, "show", None)
+    if callable(show):
+        show(truncate=False)
+    else:
+        print(obj)
+""".lstrip()
+
 
 def extract(notebook: Path) -> str:
     payload = json.loads(notebook.read_text(encoding="utf-8"))
-    blocks: list[str] = []
+    blocks: list[str] = [DISPLAY_STUB]
     for cell in payload.get("cells", []):
         if cell.get("cell_type") != "code":
             continue
@@ -17,7 +29,7 @@ def extract(notebook: Path) -> str:
         text = "".join(source) if isinstance(source, list) else str(source)
         if text.strip():
             blocks.append(text.rstrip() + "\n")
-    if not blocks:
+    if len(blocks) == 1:
         raise SystemExit(f"No code cells in {notebook}")
     return "\n".join(blocks)
 

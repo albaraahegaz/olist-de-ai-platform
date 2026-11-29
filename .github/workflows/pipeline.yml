@@ -99,11 +99,11 @@ jobs:
               --spark-pool-name "$SPARK_POOL" \
               --livy-id "$LIVY_ID" \
               --query result \
-              -o tsv)
+              -o tsv | tr '[:upper:]' '[:lower:]')
             echo "attempt $i state=$STATE"
             case "$STATE" in
-              success) exit 0 ;;
-              error|dead|killed) exit 1 ;;
+              success|succeeded) exit 0 ;;
+              error|dead|killed|failed|cancelled|canceled) exit 1 ;;
             esac
             sleep 30
           done
