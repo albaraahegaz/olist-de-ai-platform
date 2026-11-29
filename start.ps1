@@ -6,6 +6,13 @@ $root = $PSScriptRoot
 $backend = Join-Path $root "backend"
 $frontend = Join-Path $root "frontend"
 $uvicorn = Join-Path $backend ".venv\Scripts\uvicorn.exe"
+
+# If npm is not in PATH, check default Node.js installation location
+if (-not (Get-Command npm -ErrorAction SilentlyContinue)) {
+    if (Test-Path "C:\Program Files\nodejs") {
+        $env:Path = "C:\Program Files\nodejs;" + $env:Path
+    }
+}
 $npm = Get-Command npm -ErrorAction SilentlyContinue
 
 if (-not (Test-Path $uvicorn)) {
