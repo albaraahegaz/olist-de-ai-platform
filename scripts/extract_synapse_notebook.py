@@ -6,8 +6,13 @@ import json
 import sys
 from pathlib import Path
 
-# Synapse Studio defines display(); az synapse spark job submit does not.
-DISPLAY_STUB = """
+# Synapse Studio injects spark and display(); az synapse spark job submit does not.
+BATCH_PREAMBLE = """
+from pyspark.sql import SparkSession
+
+spark = SparkSession.builder.getOrCreate()
+
+
 def display(obj=None, **kwargs):
     if obj is None:
         return
@@ -21,7 +26,7 @@ def display(obj=None, **kwargs):
 
 def extract(notebook: Path) -> str:
     payload = json.loads(notebook.read_text(encoding="utf-8"))
-    blocks: list[str] = [DISPLAY_STUB]
+    blocks: list[str] = [BATCH_PREAMBLE]
     for cell in payload.get("cells", []):
         if cell.get("cell_type") != "code":
             continue

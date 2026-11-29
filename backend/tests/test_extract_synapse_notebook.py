@@ -26,11 +26,13 @@ def test_extract_defines_display_for_batch_jobs(tmp_path: Path) -> None:
         encoding="utf-8",
     )
     job = extract_mod.extract(notebook)
+    assert job.index("SparkSession.builder.getOrCreate()") < job.index("display(orders_df)")
     assert job.index("def display(") < job.index("display(orders_df)")
 
 
 def test_extract_real_silver_notebook_stubs_display() -> None:
     notebook = ROOT / "synapse" / "notebooks" / "04_silver_lake_database.ipynb"
     job = extract_mod.extract(notebook)
+    assert "SparkSession.builder.getOrCreate()" in job
     assert "def display(" in job
     assert job.count("display(") > 1
