@@ -6,14 +6,7 @@ The Next.js app is the consumption layer of the platform:
 
 `Snowflake Gold → FastAPI → Next.js`
 
-This phase builds the dashboard shell, reusable components, and realistic mock data so UI work can proceed before Gold tables and FastAPI exist.
-
-## What was intentionally not done
-
-- No Azure, Synapse, or Snowflake resources.
-- No FastAPI client yet. `src/lib/api.ts` returns local JSON.
-- No chart library. SVG components keep the dependency list to Next.js, React, and TypeScript.
-- The local Olist CSVs under `data/raw/olist/` are not read by the frontend.
+`src/lib/api.ts` calls FastAPI when `NEXT_PUBLIC_API_BASE_URL` is set, otherwise mock JSON. Charts are SVG (no chart library). The app never queries Snowflake. See the root README for run instructions.
 
 ## App structure
 
