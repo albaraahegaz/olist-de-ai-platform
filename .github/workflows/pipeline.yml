@@ -58,7 +58,7 @@ jobs:
           SYNAPSE_WORKSPACE: ${{ secrets.SYNAPSE_WORKSPACE }}
         run: |
           set -euo pipefail
-          az extension add --name synapse --upgrade --yes
+          az synapse spark job --help >/dev/null
           az storage fs directory create \
             --account-name "$STORAGE_ACCOUNT" \
             --file-system "$SILVER_FILESYSTEM" \
